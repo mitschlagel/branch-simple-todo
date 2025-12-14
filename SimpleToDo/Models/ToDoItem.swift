@@ -36,12 +36,19 @@ struct ToDoItem: Identifiable, Codable {
 }
 
 extension ToDoEntity {
-    func makeToDoItem() -> ToDoItem {
+    func toToDoItem() -> ToDoItem {
         return ToDoItem(
             id: Int(self.id),
             title: self.title ?? "",
             isCompleted: self.isCompleted,
             createdAt: self.createdAt ?? Date()
         )
+    }
+    
+    func update(from item: ToDoItem) {
+        self.id = Int32(item.id)
+        self.title = item.title
+        self.isCompleted = item.isCompleted
+        self.createdAt = item.createdAt
     }
 }

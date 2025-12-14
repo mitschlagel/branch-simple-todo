@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		F753B7E12EEF22C1006D7E64 /* iOS_Todo_App_Guide.md in Resources */ = {isa = PBXBuildFile; fileRef = F753B7E02EEF22C1006D7E64 /* iOS_Todo_App_Guide.md */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		F753B7B92EEF1D03006D7E64 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -31,7 +27,6 @@
 		F753B7A32EEF1CFC006D7E64 /* SimpleToDo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimpleToDo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F753B7B82EEF1D03006D7E64 /* SimpleToDoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleToDoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F753B7C22EEF1D03006D7E64 /* SimpleToDoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleToDoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F753B7E02EEF22C1006D7E64 /* iOS_Todo_App_Guide.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = iOS_Todo_App_Guide.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -84,7 +79,6 @@
 				F753B7BB2EEF1D03006D7E64 /* SimpleToDoTests */,
 				F753B7C52EEF1D03006D7E64 /* SimpleToDoUITests */,
 				F753B7A42EEF1CFC006D7E64 /* Products */,
-				F753B7E02EEF22C1006D7E64 /* iOS_Todo_App_Guide.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -218,7 +212,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F753B7E12EEF22C1006D7E64 /* iOS_Todo_App_Guide.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
