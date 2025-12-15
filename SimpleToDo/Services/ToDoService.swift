@@ -6,10 +6,9 @@
 //
 
 import Foundation
+import SwiftUI
 
-class ToDoService {
-    static let shared = ToDoService()
-    private init() {}
+class ToDoService: ToDoServiceProtocol {
     
     private let urlString = "https://jsonplaceholder.typicode.com/todos"
     
@@ -23,5 +22,10 @@ class ToDoService {
         
         return toDos
     }
-    
 }
+
+protocol ToDoServiceProtocol {
+    func fetchToDos() async throws -> [ToDoItem]
+}
+
+

@@ -7,8 +7,9 @@
 
 import CoreData
 import Foundation
+import SwiftUI
 
-class CoreDataManager: ObservableObject {
+class CoreDataManager: CoreDataManagerProtocol, ObservableObject {
     static let shared = CoreDataManager()
     
     lazy var persistentContainer: NSPersistentContainer = {
@@ -34,4 +35,9 @@ class CoreDataManager: ObservableObject {
             }
         }
     }
+}
+
+protocol CoreDataManagerProtocol {
+    var context: NSManagedObjectContext { get }
+    func save()
 }

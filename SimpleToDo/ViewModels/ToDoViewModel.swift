@@ -8,18 +8,20 @@
 import Foundation
 import CoreData
 import Combine
+import SwiftUI
 
 @MainActor
 class ToDoViewModel: ObservableObject {
-    @Published var todos: [ToDoItem]
+    
+    private let coreDataManager = CoreDataManager()
+    private let toDoService = ToDoService()
+    
+    @Published var todos: [ToDoItem] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String? = nil
     
-    private let coreDataManager: CoreDataManager
-    private let toDoService: ToDoService
-    
     init() {
-        loadToDos()
+        self.loadToDos()
     }
     
     func loadToDos() {
@@ -44,5 +46,69 @@ class ToDoViewModel: ObservableObject {
         
         coreDataManager.save()
         loadToDos()
+    }
+    
+    func deleteToDo(_ toDo: ToDoItem) {
+        let request: NSFetchRequest<ToDoEntity> = ToDoEntity.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %d", toDo.id)
+        
+        do {
+            let entities = try coreDataManager.context.fetch(request)
+            entities.forEach { coreDataManager.context.delete($0) }
+            coreDataManager.save()
+            loadToDos()
+        } catch {
+            errorMessage = "Failed to delete ToDo: \(error.localizedDescription)"
+        }
+    }
+        
+    func toggleComplete(_ toDo: ToDoItem) {
+        let request: NSFetchRequest<ToDoEntity> = ToDoEntity.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %d", toDo.id)
+        
+        do {
+            let entities = try coreDataManager.context.fetch(request)
+            if let entity = entities.first {
+                entity.isCompleted.toggle()
+                coreDataManager.save()
+                loadToDos()
+            }
+        } catch {
+            errorMessage = "Failed to update ToDo: \(error.localizedDescription)"
+        }
+    }
+    
+    func fetchDemoToDos() async {
+        isLoading = true
+        errorMessage = nil
+        
+        do {
+            let demoToDos = try await toDoService.fetchToDos()
+            
+            for toDo in demoToDos {
+                let entity = ToDoEntity(context: coreDataManager.context)
+                entity.update(from: toDo)
+            }
+            
+            coreDataManager.save()
+            loadToDos()
+        } catch {
+            errorMessage = "Failed to fetch demo ToDos: \(error.localizedDescription)"
+        }
+        
+        isLoading = false
+    }
+    
+    func clearAllToDos() {
+        let request: NSFetchRequest<NSFetchRequestResult> = ToDoEntity.fetchRequest()
+        let deleteRequest = NSBatchDeleteRequest(fetchRequest: request)
+        
+        do {
+            try coreDataManager.context.execute(deleteRequest)
+            coreDataManager.save()
+            loadToDos()
+        } catch {
+            errorMessage = "Failed to clear ToDos: \(error.localizedDescription)"
+        }
     }
 }
