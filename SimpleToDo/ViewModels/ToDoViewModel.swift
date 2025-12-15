@@ -13,8 +13,8 @@ import SwiftUI
 @MainActor
 class ToDoViewModel: ObservableObject {
     
-    private let coreDataManager = CoreDataManager()
-    private let toDoService = ToDoService()
+    private let coreDataManager = CoreDataManager.shared
+    private let toDoService = ToDoService.shared
     
     @Published var todos: [ToDoItem] = []
     @Published var isLoading: Bool = false
