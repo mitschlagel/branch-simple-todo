@@ -5,7 +5,6 @@
 //  Created by Spencer Jones on 12/15/25.
 //
 
-
 import SwiftUI
 
 struct ToDoListView: View {
@@ -36,19 +35,16 @@ struct ToDoListView: View {
                         showingAddTodo = true
                     }
                 }
-                
-                ToolbarItem(placement: .secondaryAction) {
-                    Menu {
-                        Button("Fetch Demo Todos") {
-                            Task { await viewModel.fetchDemoToDos() }
-                        }
-                        
-                        Button("Clear All", role: .destructive) {
-                            viewModel.clearAllToDos()
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
+                ToolbarItemGroup(placement: .secondaryAction) {
+                    Button("Fetch Demo Todos") {
+                        Task { await viewModel.fetchDemoToDos() }
                     }
+                    
+                    Button("Clear All", role: .destructive) {
+                        viewModel.clearAllToDos()
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
                 }
             }
             .overlay {
