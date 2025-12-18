@@ -7,7 +7,6 @@
 
 import Foundation
 import CoreData
-import Combine
 import SwiftUI
 
 @MainActor
@@ -46,8 +45,12 @@ class ToDoViewModel: ObservableObject {
         let entity = ToDoEntity(context: coreDataManager.context)
         entity.update(from: newToDo)
         
-        coreDataManager.save()
-        loadToDos()
+        do {
+            try coreDataManager.save()
+            loadToDos()
+        } catch {
+            errorMessage = "Failed to save ToDo: \(error.localizedDescription)"
+        }
     }
     
     func deleteToDo(_ toDo: ToDoItem) {
@@ -57,7 +60,7 @@ class ToDoViewModel: ObservableObject {
         do {
             let entities = try coreDataManager.context.fetch(request)
             entities.forEach { coreDataManager.context.delete($0) }
-            coreDataManager.save()
+            try coreDataManager.save()
             loadToDos()
         } catch {
             errorMessage = "Failed to delete ToDo: \(error.localizedDescription)"
@@ -72,7 +75,7 @@ class ToDoViewModel: ObservableObject {
             let entities = try coreDataManager.context.fetch(request)
             if let entity = entities.first {
                 entity.isCompleted.toggle()
-                coreDataManager.save()
+                try coreDataManager.save()
                 loadToDos()
             }
         } catch {
@@ -92,7 +95,7 @@ class ToDoViewModel: ObservableObject {
                 entity.update(from: toDo)
             }
             
-            coreDataManager.save()
+            try coreDataManager.save()
             loadToDos()
         } catch {
             errorMessage = "Failed to fetch demo ToDos: \(error.localizedDescription)"
@@ -107,7 +110,7 @@ class ToDoViewModel: ObservableObject {
         
         do {
             try coreDataManager.context.execute(deleteRequest)
-            coreDataManager.save()
+            try coreDataManager.save()
             loadToDos()
         } catch {
             errorMessage = "Failed to clear ToDos: \(error.localizedDescription)"

@@ -10,11 +10,13 @@ import Foundation
 
 class CoreDataManager: CoreDataManagerProtocol {
     
+    private var initializationError: Error?
+    
     lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "SimpleToDo")
         container.loadPersistentStores { _, error in
             if let error = error {
-                fatalError("Core Data error: \(error)")
+                self.initializationError = error
             }
         }
         return container
@@ -24,18 +26,19 @@ class CoreDataManager: CoreDataManagerProtocol {
         return persistentContainer.viewContext
     }
     
-    func save() {
+    func save() throws {
+        // Check if Core Data failed to initialize
+        if let error = initializationError {
+            throw error
+        }
+        
         if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                print("Save error: \(error)")
-            }
+            try context.save()
         }
     }
 }
 
 protocol CoreDataManagerProtocol {
     var context: NSManagedObjectContext { get }
-    func save()
+    func save() throws
 }
