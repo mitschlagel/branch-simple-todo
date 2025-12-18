@@ -6,31 +6,79 @@
 //
 
 import XCTest
+import CoreData
 @testable import SimpleToDo
 
-final class SimpleToDoTests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+@MainActor
+final class TodoViewModelTests: XCTestCase {
+    var viewModel: ToDoViewModel!
+    var mockCoreDataManager: CoreDataManager!
+    var mockToDoService: ToDoService!
+    
+    override func setUp() async throws {
+        mockCoreDataManager = CoreDataManager()
+        mockToDoService = ToDoService()
+        viewModel = ToDoViewModel()
     }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    
+    override func tearDown() async throws {
+        viewModel = nil
+        mockCoreDataManager = nil
+        mockToDoService = nil
     }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    
+    func testAddTodo() {
+        // Given
+        let initialCount = viewModel.todos.count
+        let title = "Make Foo"
+        
+        // When
+        viewModel.addToDo(title: title)
+        
+        // Then
+        XCTAssertEqual(viewModel.todos.count, initialCount + 1)
+        XCTAssertEqual(viewModel.todos.first?.title, title)
+        XCTAssertFalse(viewModel.todos.first?.isCompleted ?? true)
     }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
+    
+    func testDeleteTodo() {
+        // Given
+        viewModel.addToDo(title: "Order Foo")
+        let initialCount = viewModel.todos.count
+        let todoToDelete = viewModel.todos.first!
+        
+        // When
+        viewModel.deleteToDo(todoToDelete)
+        
+        // Then
+        XCTAssertEqual(viewModel.todos.count, initialCount - 1)
+        XCTAssertFalse(viewModel.todos.contains { $0.id == todoToDelete.id })
     }
-
+    
+    func testToggleComplete() {
+        // Given
+        viewModel.addToDo(title: "Eat Foo")
+        let todo = viewModel.todos.first!
+        let initialState = todo.isCompleted
+        
+        // When
+        viewModel.toggleComplete(todo)
+        
+        // Then
+        let updatedTodo = viewModel.todos.first { $0.id == todo.id }
+        XCTAssertNotEqual(updatedTodo?.isCompleted, initialState)
+    }
+    
+    func testClearAllTodos() {
+        // Given
+        viewModel.addToDo(title: "Call Bob")
+        viewModel.addToDo(title: "Call Alice")
+        XCTAssertFalse(viewModel.todos.isEmpty)
+        
+        // When
+        viewModel.clearAllToDos()
+        
+        // Then
+        XCTAssertTrue(viewModel.todos.isEmpty)
+    }
 }
