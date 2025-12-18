@@ -13,14 +13,16 @@ import SwiftUI
 @MainActor
 class ToDoViewModel: ObservableObject {
     
-    private let coreDataManager = CoreDataManager.shared
-    private let toDoService = ToDoService.shared
+    private let coreDataManager: CoreDataManagerProtocol
+    private let toDoService: ToDoServiceProtocol
     
     @Published var todos: [ToDoItem] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String? = nil
     
-    init() {
+    init(coreDataManager: CoreDataManagerProtocol, toDoService: ToDoServiceProtocol) {
+        self.coreDataManager = coreDataManager
+        self.toDoService = toDoService
         self.loadToDos()
     }
     
@@ -29,7 +31,7 @@ class ToDoViewModel: ObservableObject {
         request.sortDescriptors = [NSSortDescriptor(keyPath: \ToDoEntity.createdAt, ascending: false)]
         
         do {
-            let entities = try CoreDataManager.shared.context.fetch(request)
+            let entities = try coreDataManager.context.fetch(request)
             self.todos = entities.map { $0.toToDoItem() }
         } catch {
             errorMessage = "Failed to load ToDos: \(error.localizedDescription)"

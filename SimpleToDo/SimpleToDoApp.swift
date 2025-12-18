@@ -9,12 +9,15 @@ import SwiftUI
 
 @main
 struct SimpleToDoApp: App {
-    let persistenceController = CoreDataManager.shared
+    let viewModel = ToDoViewModel(
+        coreDataManager: CoreDataManager(),
+        toDoService: ToDoService()
+    )
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.context)
+            ToDoListView()
+                .environmentObject(viewModel)
         }
     }
 }

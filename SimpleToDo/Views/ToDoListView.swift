@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ToDoListView: View {
-    @StateObject private var viewModel = ToDoViewModel()
+    @EnvironmentObject private var viewModel: ToDoViewModel
     @State private var showingAddTodo = false
     
     var body: some View {

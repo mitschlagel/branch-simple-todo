@@ -12,13 +12,13 @@ import CoreData
 @MainActor
 final class TodoViewModelTests: XCTestCase {
     var viewModel: ToDoViewModel!
-    var mockCoreDataManager: CoreDataManager!
-    var mockToDoService: ToDoService!
+    var mockCoreDataManager: CoreDataManagerProtocol!
+    var mockToDoService: ToDoServiceProtocol!
     
     override func setUp() async throws {
         mockCoreDataManager = CoreDataManager()
         mockToDoService = ToDoService()
-        viewModel = ToDoViewModel()
+        viewModel = ToDoViewModel(coreDataManager: mockCoreDataManager, toDoService: mockToDoService)
     }
     
     override func tearDown() async throws {

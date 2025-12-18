@@ -7,10 +7,8 @@
 
 import CoreData
 import Foundation
-import SwiftUI
 
-class CoreDataManager: CoreDataManagerProtocol, ObservableObject {
-    static let shared = CoreDataManager()
+class CoreDataManager: CoreDataManagerProtocol {
     
     lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "SimpleToDo")
