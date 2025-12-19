@@ -1,30 +1,30 @@
 //
-//  SimpleToDoTests.swift
-//  SimpleToDoTests
+//  SimpleTodoTests.swift
+//  SimpleTodoTests
 //
 //  Created by Spencer Jones on 12/14/25.
 //
 
 import XCTest
 import CoreData
-@testable import SimpleToDo
+@testable import SimpleTodo
 
 @MainActor
 final class TodoViewModelTests: XCTestCase {
-    var viewModel: ToDoViewModel!
+    var viewModel: TodoViewModel!
     var mockCoreDataManager: CoreDataManagerProtocol!
-    var mockToDoService: ToDoServiceProtocol!
+    var mockTodoService: TodoServiceProtocol!
     
     override func setUp() async throws {
         mockCoreDataManager = CoreDataManager()
-        mockToDoService = ToDoService()
-        viewModel = ToDoViewModel(coreDataManager: mockCoreDataManager, toDoService: mockToDoService)
+        mockTodoService = TodoService()
+        viewModel = TodoViewModel(coreDataManager: mockCoreDataManager, toDoService: mockTodoService)
     }
     
     override func tearDown() async throws {
         viewModel = nil
         mockCoreDataManager = nil
-        mockToDoService = nil
+        mockTodoService = nil
     }
     
     func testAddTodo() {
@@ -33,7 +33,7 @@ final class TodoViewModelTests: XCTestCase {
         let title = "Make Foo"
         
         // When
-        viewModel.addToDo(title: title)
+        viewModel.addTodo(title: title)
         
         // Then
         XCTAssertEqual(viewModel.todos.count, initialCount + 1)
@@ -43,12 +43,12 @@ final class TodoViewModelTests: XCTestCase {
     
     func testDeleteTodo() {
         // Given
-        viewModel.addToDo(title: "Order Foo")
+        viewModel.addTodo(title: "Order Foo")
         let initialCount = viewModel.todos.count
         let todoToDelete = viewModel.todos.first!
         
         // When
-        viewModel.deleteToDo(todoToDelete)
+        viewModel.deleteTodo(todoToDelete)
         
         // Then
         XCTAssertEqual(viewModel.todos.count, initialCount - 1)
@@ -57,7 +57,7 @@ final class TodoViewModelTests: XCTestCase {
     
     func testToggleComplete() {
         // Given
-        viewModel.addToDo(title: "Eat Foo")
+        viewModel.addTodo(title: "Eat Foo")
         let todo = viewModel.todos.first!
         let initialState = todo.isCompleted
         
@@ -71,12 +71,12 @@ final class TodoViewModelTests: XCTestCase {
     
     func testClearAllTodos() {
         // Given
-        viewModel.addToDo(title: "Call Bob")
-        viewModel.addToDo(title: "Call Alice")
+        viewModel.addTodo(title: "Call Bob")
+        viewModel.addTodo(title: "Call Alice")
         XCTAssertFalse(viewModel.todos.isEmpty)
         
         // When
-        viewModel.clearAllToDos()
+        viewModel.clearAllTodos()
         
         // Then
         XCTAssertTrue(viewModel.todos.isEmpty)

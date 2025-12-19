@@ -1,6 +1,6 @@
 //
 //  CoreDataManager.swift
-//  SimpleToDo
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/14/25.
 //
@@ -13,7 +13,7 @@ class CoreDataManager: CoreDataManagerProtocol {
     private var initializationError: Error?
     
     lazy var persistentContainer: NSPersistentContainer = {
-        let container = NSPersistentContainer(name: "SimpleToDo")
+        let container = NSPersistentContainer(name: "SimpleTodo")
         container.loadPersistentStores { _, error in
             if let error = error {
                 self.initializationError = error

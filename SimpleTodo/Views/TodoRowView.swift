@@ -1,6 +1,6 @@
 //
 //  TodoRowView.swift
-//  SimpleToDo
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/15/25.
 //
@@ -8,8 +8,8 @@
 
 import SwiftUI
 
-struct ToDoRowView: View {
-    let todo: ToDoItem
+struct TodoRowView: View {
+    let todo: TodoItem
     let onToggle: () -> Void
     let onDelete: () -> Void
     

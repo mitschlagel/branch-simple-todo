@@ -1,14 +1,14 @@
 //
 //  TodoListView.swift
-//  SimpleToDo
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/15/25.
 //
 
 import SwiftUI
 
-struct ToDoListView: View {
-    @EnvironmentObject private var viewModel: ToDoViewModel
+struct TodoListView: View {
+    @EnvironmentObject private var viewModel: TodoViewModel
     @State private var showingAddTodo = false
     
     var body: some View {
@@ -19,10 +19,10 @@ struct ToDoListView: View {
                 } else {
                     List {
                         ForEach(viewModel.todos) { todo in
-                            ToDoRowView(
+                            TodoRowView(
                                 todo: todo,
                                 onToggle: { viewModel.toggleComplete(todo) },
-                                onDelete: { viewModel.deleteToDo(todo) }
+                                onDelete: { viewModel.deleteTodo(todo) }
                             )
                         }
                     }
@@ -37,11 +37,11 @@ struct ToDoListView: View {
                 }
                 ToolbarItemGroup(placement: .secondaryAction) {
                     Button("Fetch Demo Todos") {
-                        Task { await viewModel.fetchDemoToDos() }
+                        Task { await viewModel.fetchDemoTodos() }
                     }
                     
                     Button("Clear All", role: .destructive) {
-                        viewModel.clearAllToDos()
+                        viewModel.clearAllTodos()
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -60,8 +60,8 @@ struct ToDoListView: View {
                 Text(viewModel.errorMessage ?? "")
             }
             .sheet(isPresented: $showingAddTodo) {
-                AddToDoView(isPresented: $showingAddTodo) { title in
-                    viewModel.addToDo(title: title)
+                AddTodoView(isPresented: $showingAddTodo) { title in
+                    viewModel.addTodo(title: title)
                 }
             }
         }

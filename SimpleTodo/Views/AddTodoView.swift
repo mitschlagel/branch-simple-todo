@@ -1,6 +1,6 @@
 //
 //  AddTodoView.swift
-//  SimpleToDo
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/15/25.
 //
@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct AddToDoView: View {
+struct AddTodoView: View {
     @Binding var isPresented: Bool
     let onAdd: (String) -> Void
     

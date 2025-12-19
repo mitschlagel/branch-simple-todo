@@ -1,6 +1,6 @@
 //
-//  SimpleToDoApp.swift
-//  SimpleToDo
+//  SimpleTodoApp.swift
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/14/25.
 //
@@ -8,15 +8,15 @@
 import SwiftUI
 
 @main
-struct SimpleToDoApp: App {
-    let viewModel = ToDoViewModel(
+struct SimpleTodoApp: App {
+    let viewModel = TodoViewModel(
         coreDataManager: CoreDataManager(),
-        toDoService: ToDoService()
+        toDoService: TodoService()
     )
     
     var body: some Scene {
         WindowGroup {
-            ToDoListView()
+            TodoListView()
                 .environmentObject(viewModel)
         }
     }

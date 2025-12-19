@@ -24,25 +24,25 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		F753B7A32EEF1CFC006D7E64 /* SimpleToDo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimpleToDo.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F753B7B82EEF1D03006D7E64 /* SimpleToDoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleToDoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F753B7C22EEF1D03006D7E64 /* SimpleToDoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleToDoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F753B7A32EEF1CFC006D7E64 /* SimpleTodo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimpleTodo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F753B7B82EEF1D03006D7E64 /* SimpleTodoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleTodoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F753B7C22EEF1D03006D7E64 /* SimpleTodoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SimpleTodoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		F753B7A52EEF1CFC006D7E64 /* SimpleToDo */ = {
+		F753B7A52EEF1CFC006D7E64 /* SimpleTodo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SimpleToDo;
+			path = SimpleTodo;
 			sourceTree = "<group>";
 		};
-		F753B7BB2EEF1D03006D7E64 /* SimpleToDoTests */ = {
+		F753B7BB2EEF1D03006D7E64 /* SimpleTodoTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SimpleToDoTests;
+			path = SimpleTodoTests;
 			sourceTree = "<group>";
 		};
-		F753B7C52EEF1D03006D7E64 /* SimpleToDoUITests */ = {
+		F753B7C52EEF1D03006D7E64 /* SimpleTodoUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SimpleToDoUITests;
+			path = SimpleTodoUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -75,9 +75,9 @@
 		F753B79A2EEF1CFC006D7E64 = {
 			isa = PBXGroup;
 			children = (
-				F753B7A52EEF1CFC006D7E64 /* SimpleToDo */,
-				F753B7BB2EEF1D03006D7E64 /* SimpleToDoTests */,
-				F753B7C52EEF1D03006D7E64 /* SimpleToDoUITests */,
+				F753B7A52EEF1CFC006D7E64 /* SimpleTodo */,
+				F753B7BB2EEF1D03006D7E64 /* SimpleTodoTests */,
+				F753B7C52EEF1D03006D7E64 /* SimpleTodoUITests */,
 				F753B7A42EEF1CFC006D7E64 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -85,9 +85,9 @@
 		F753B7A42EEF1CFC006D7E64 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F753B7A32EEF1CFC006D7E64 /* SimpleToDo.app */,
-				F753B7B82EEF1D03006D7E64 /* SimpleToDoTests.xctest */,
-				F753B7C22EEF1D03006D7E64 /* SimpleToDoUITests.xctest */,
+				F753B7A32EEF1CFC006D7E64 /* SimpleTodo.app */,
+				F753B7B82EEF1D03006D7E64 /* SimpleTodoTests.xctest */,
+				F753B7C22EEF1D03006D7E64 /* SimpleTodoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,9 +95,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F753B7A22EEF1CFC006D7E64 /* SimpleToDo */ = {
+		F753B7A22EEF1CFC006D7E64 /* SimpleTodo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F753B7CC2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDo" */;
+			buildConfigurationList = F753B7CC2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodo" */;
 			buildPhases = (
 				F753B79F2EEF1CFC006D7E64 /* Sources */,
 				F753B7A02EEF1CFC006D7E64 /* Frameworks */,
@@ -108,18 +108,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				F753B7A52EEF1CFC006D7E64 /* SimpleToDo */,
+				F753B7A52EEF1CFC006D7E64 /* SimpleTodo */,
 			);
-			name = SimpleToDo;
+			name = SimpleTodo;
 			packageProductDependencies = (
 			);
 			productName = SimpleToDo;
-			productReference = F753B7A32EEF1CFC006D7E64 /* SimpleToDo.app */;
+			productReference = F753B7A32EEF1CFC006D7E64 /* SimpleTodo.app */;
 			productType = "com.apple.product-type.application";
 		};
-		F753B7B72EEF1D03006D7E64 /* SimpleToDoTests */ = {
+		F753B7B72EEF1D03006D7E64 /* SimpleTodoTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F753B7CF2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDoTests" */;
+			buildConfigurationList = F753B7CF2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodoTests" */;
 			buildPhases = (
 				F753B7B42EEF1D03006D7E64 /* Sources */,
 				F753B7B52EEF1D03006D7E64 /* Frameworks */,
@@ -131,18 +131,18 @@
 				F753B7BA2EEF1D03006D7E64 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				F753B7BB2EEF1D03006D7E64 /* SimpleToDoTests */,
+				F753B7BB2EEF1D03006D7E64 /* SimpleTodoTests */,
 			);
-			name = SimpleToDoTests;
+			name = SimpleTodoTests;
 			packageProductDependencies = (
 			);
 			productName = SimpleToDoTests;
-			productReference = F753B7B82EEF1D03006D7E64 /* SimpleToDoTests.xctest */;
+			productReference = F753B7B82EEF1D03006D7E64 /* SimpleTodoTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		F753B7C12EEF1D03006D7E64 /* SimpleToDoUITests */ = {
+		F753B7C12EEF1D03006D7E64 /* SimpleTodoUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F753B7D22EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDoUITests" */;
+			buildConfigurationList = F753B7D22EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodoUITests" */;
 			buildPhases = (
 				F753B7BE2EEF1D03006D7E64 /* Sources */,
 				F753B7BF2EEF1D03006D7E64 /* Frameworks */,
@@ -154,13 +154,13 @@
 				F753B7C42EEF1D03006D7E64 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				F753B7C52EEF1D03006D7E64 /* SimpleToDoUITests */,
+				F753B7C52EEF1D03006D7E64 /* SimpleTodoUITests */,
 			);
-			name = SimpleToDoUITests;
+			name = SimpleTodoUITests;
 			packageProductDependencies = (
 			);
 			productName = SimpleToDoUITests;
-			productReference = F753B7C22EEF1D03006D7E64 /* SimpleToDoUITests.xctest */;
+			productReference = F753B7C22EEF1D03006D7E64 /* SimpleTodoUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -186,7 +186,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F753B79E2EEF1CFC006D7E64 /* Build configuration list for PBXProject "SimpleToDo" */;
+			buildConfigurationList = F753B79E2EEF1CFC006D7E64 /* Build configuration list for PBXProject "SimpleTodo" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -200,9 +200,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F753B7A22EEF1CFC006D7E64 /* SimpleToDo */,
-				F753B7B72EEF1D03006D7E64 /* SimpleToDoTests */,
-				F753B7C12EEF1D03006D7E64 /* SimpleToDoUITests */,
+				F753B7A22EEF1CFC006D7E64 /* SimpleTodo */,
+				F753B7B72EEF1D03006D7E64 /* SimpleTodoTests */,
+				F753B7C12EEF1D03006D7E64 /* SimpleTodoUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -258,12 +258,12 @@
 /* Begin PBXTargetDependency section */
 		F753B7BA2EEF1D03006D7E64 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F753B7A22EEF1CFC006D7E64 /* SimpleToDo */;
+			target = F753B7A22EEF1CFC006D7E64 /* SimpleTodo */;
 			targetProxy = F753B7B92EEF1D03006D7E64 /* PBXContainerItemProxy */;
 		};
 		F753B7C42EEF1D03006D7E64 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F753B7A22EEF1CFC006D7E64 /* SimpleToDo */;
+			target = F753B7A22EEF1CFC006D7E64 /* SimpleTodo */;
 			targetProxy = F753B7C32EEF1D03006D7E64 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -409,7 +409,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -438,7 +438,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -456,12 +456,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDoTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SimpleToDo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SimpleToDo";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SimpleTodo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SimpleTodo";
 			};
 			name = Debug;
 		};
@@ -475,12 +475,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDoTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SimpleToDo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SimpleToDo";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SimpleTodo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SimpleTodo";
 			};
 			name = Release;
 		};
@@ -492,7 +492,7 @@
 				DEVELOPMENT_TEAM = 2X792CPSD3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDoUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodoUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -509,7 +509,7 @@
 				DEVELOPMENT_TEAM = 2X792CPSD3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleToDoUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitschlagel.SimpleTodoUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -521,7 +521,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F753B79E2EEF1CFC006D7E64 /* Build configuration list for PBXProject "SimpleToDo" */ = {
+		F753B79E2EEF1CFC006D7E64 /* Build configuration list for PBXProject "SimpleTodo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F753B7CA2EEF1D03006D7E64 /* Debug */,
@@ -530,7 +530,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F753B7CC2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDo" */ = {
+		F753B7CC2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F753B7CD2EEF1D03006D7E64 /* Debug */,
@@ -539,7 +539,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F753B7CF2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDoTests" */ = {
+		F753B7CF2EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodoTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F753B7D02EEF1D03006D7E64 /* Debug */,
@@ -548,7 +548,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F753B7D22EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleToDoUITests" */ = {
+		F753B7D22EEF1D03006D7E64 /* Build configuration list for PBXNativeTarget "SimpleTodoUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F753B7D32EEF1D03006D7E64 /* Debug */,

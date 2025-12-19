@@ -1,13 +1,13 @@
 //
-//  ToDoItem.swift
-//  SimpleToDo
+//  TodoItem.swift
+//  SimpleTodo
 //
 //  Created by Spencer Jones on 12/14/25.
 //
 
 import Foundation
 
-struct ToDoItem: Identifiable, Codable {
+struct TodoItem: Identifiable, Codable {
     let id: Int
     let title: String
     var isCompleted: Bool
@@ -35,9 +35,9 @@ struct ToDoItem: Identifiable, Codable {
     }
 }
 
-extension ToDoEntity {
-    func toToDoItem() -> ToDoItem {
-        return ToDoItem(
+extension TodoEntity {
+    func toTodoItem() -> TodoItem {
+        return TodoItem(
             id: Int(self.id),
             title: self.title ?? "",
             isCompleted: self.isCompleted,
@@ -45,7 +45,7 @@ extension ToDoEntity {
         )
     }
     
-    func update(from item: ToDoItem) {
+    func update(from item: TodoItem) {
         self.id = Int32(item.id)
         self.title = item.title
         self.isCompleted = item.isCompleted
