@@ -79,12 +79,10 @@ struct EmptyStateView: View {
                 .font(.title2)
                 .foregroundColor(.gray)
             
-            Text("Tap + to add a new todo or fetch demo todos from the menu")
-                .font(.body)
-                .foregroundColor(.secondary)
+            Text("Tap + to add a new todo or use the menu to fetch demo todos")
                 .multilineTextAlignment(.center)
+                .foregroundColor(.secondary)
                 .padding(.horizontal)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

@@ -47,8 +47,7 @@ class TodoViewModel: ObservableObject {
         
         do {
             try coreDataManager.save()
-            //loadTodos()
-            todos.insert(newTodo, at: 0)
+            loadTodos()
         } catch {
             errorMessage = "Failed to save Todo: \(error.localizedDescription)"
         }
@@ -95,7 +94,6 @@ class TodoViewModel: ObservableObject {
                 let entity = TodoEntity(context: coreDataManager.context)
                 entity.update(from: todo)
             }
-            
             try coreDataManager.save()
             loadTodos()
         } catch {

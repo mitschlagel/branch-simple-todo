@@ -23,7 +23,6 @@ struct TodoRowView: View {
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(todo.title)
-                    .font(.body)
                     .strikethrough(todo.isCompleted)
                     .foregroundColor(todo.isCompleted ? .gray : .primary)
                 

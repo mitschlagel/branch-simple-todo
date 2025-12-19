@@ -28,7 +28,11 @@ struct TodoItem: Identifiable, Codable {
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decode(UUID.self, forKey: .id)
+        // API returns integer ID, convert to deterministic UUID
+        let apiId = try container.decode(Int.self, forKey: .id)
+        // Create a deterministic UUID from the integer ID
+        let uuidString = String(format: "00000000-0000-0000-0000-%012d", apiId)
+        id = UUID(uuidString: uuidString) ?? UUID()
         title = try container.decode(String.self, forKey: .title)
         isCompleted = try container.decode(Bool.self, forKey: .isCompleted)
         createdAt = Date()
