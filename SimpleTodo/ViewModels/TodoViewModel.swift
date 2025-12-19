@@ -47,7 +47,8 @@ class TodoViewModel: ObservableObject {
         
         do {
             try coreDataManager.save()
-            loadTodos()
+            //loadTodos()
+            todos.insert(newTodo, at: 0)
         } catch {
             errorMessage = "Failed to save Todo: \(error.localizedDescription)"
         }
@@ -105,10 +106,10 @@ class TodoViewModel: ObservableObject {
     }
     
     func clearAllTodos() {
-        let request: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
+        let fetchRequest: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
         
         do {
-            let entities = try coreDataManager.context.fetch(request)
+            let entities = try coreDataManager.context.fetch(fetchRequest)
             entities.forEach { coreDataManager.context.delete($0) }
             try coreDataManager.save()
             loadTodos()
