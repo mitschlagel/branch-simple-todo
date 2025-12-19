@@ -11,7 +11,7 @@ import SwiftUI
 struct SimpleTodoApp: App {
     let viewModel = TodoViewModel(
         coreDataManager: CoreDataManager(),
-        toDoService: TodoService()
+        todoService: TodoService()
     )
     
     var body: some Scene {

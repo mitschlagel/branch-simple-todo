@@ -16,9 +16,9 @@ final class TodoViewModelTests: XCTestCase {
     var mockTodoService: TodoServiceProtocol!
     
     override func setUp() async throws {
-        mockCoreDataManager = CoreDataManager()
+        mockCoreDataManager = TestCoreDataManager()
         mockTodoService = TodoService()
-        viewModel = TodoViewModel(coreDataManager: mockCoreDataManager, toDoService: mockTodoService)
+        viewModel = TodoViewModel(coreDataManager: mockCoreDataManager, todoService: mockTodoService)
     }
     
     override func tearDown() async throws {

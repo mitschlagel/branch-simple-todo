@@ -13,15 +13,15 @@ import SwiftUI
 class TodoViewModel: ObservableObject {
     
     private let coreDataManager: CoreDataManagerProtocol
-    private let toDoService: TodoServiceProtocol
+    private let todoService: TodoServiceProtocol
     
     @Published var todos: [TodoItem] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String? = nil
     
-    init(coreDataManager: CoreDataManagerProtocol, toDoService: TodoServiceProtocol) {
+    init(coreDataManager: CoreDataManagerProtocol, todoService: TodoServiceProtocol) {
         self.coreDataManager = coreDataManager
-        self.toDoService = toDoService
+        self.todoService = todoService
         self.loadTodos()
     }
     
@@ -38,7 +38,7 @@ class TodoViewModel: ObservableObject {
     }
     
     func addTodo(title: String) {
-        let newId = (todos.max(by: { $0.id < $1.id })?.id ?? 0) + 1
+        let newId = UUID()
         let newTodo = TodoItem(id: newId, title: title)
         
         // save to core data
@@ -55,7 +55,7 @@ class TodoViewModel: ObservableObject {
     
     func deleteTodo(_ toDo: TodoItem) {
         let request: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
-        request.predicate = NSPredicate(format: "id == %d", toDo.id)
+        request.predicate = NSPredicate(format: "id == %@", toDo.id as CVarArg)
         
         do {
             let entities = try coreDataManager.context.fetch(request)
@@ -69,7 +69,7 @@ class TodoViewModel: ObservableObject {
         
     func toggleComplete(_ todo: TodoItem) {
         let request: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
-        request.predicate = NSPredicate(format: "id == %d", todo.id)
+        request.predicate = NSPredicate(format: "id == %@", todo.id as CVarArg)
         
         do {
             let entities = try coreDataManager.context.fetch(request)
@@ -88,7 +88,7 @@ class TodoViewModel: ObservableObject {
         errorMessage = nil
         
         do {
-            let demoTodos = try await toDoService.fetchTodos()
+            let demoTodos = try await todoService.fetchTodos()
             
             for todo in demoTodos {
                 let entity = TodoEntity(context: coreDataManager.context)
@@ -105,11 +105,11 @@ class TodoViewModel: ObservableObject {
     }
     
     func clearAllTodos() {
-        let request: NSFetchRequest<NSFetchRequestResult> = TodoEntity.fetchRequest()
-        let deleteRequest = NSBatchDeleteRequest(fetchRequest: request)
+        let request: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
         
         do {
-            try coreDataManager.context.execute(deleteRequest)
+            let entities = try coreDataManager.context.fetch(request)
+            entities.forEach { coreDataManager.context.delete($0) }
             try coreDataManager.save()
             loadTodos()
         } catch {
